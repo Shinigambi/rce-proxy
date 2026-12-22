@@ -10,6 +10,7 @@
 const ALLOWED_HOSTS = new Set([
   'classic.warcraftlogs.com',
   'www.warcraftlogs.com',
+  'forever.warcraftlogs.com',
 ]);
 
 const RETRYABLE_STATUSES = new Set([429, 502, 503, 504]);
