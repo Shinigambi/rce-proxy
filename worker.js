@@ -344,7 +344,7 @@ function validateEnvelope(envelope) {
   }
 
   if (!ALLOWED_HOSTS.has(targetUrl.hostname)) {
-    return { ok: false, status: 400, error: 'Target host is not allowed' };
+    return { ok: false, status: 400, error: 'Target host is not allowed: ' + targetUrl.hostname };
   }
 
   const method = (envelope.method || 'GET').toUpperCase();
@@ -356,7 +356,8 @@ function validateEnvelope(envelope) {
     return { ok: false, status: 400, error: 'Classic target path is not allowed' };
   }
 
-  if (targetUrl.hostname === 'www.warcraftlogs.com') {
+  if (targetUrl.hostname === 'www.warcraftlogs.com' ||
+      targetUrl.hostname === 'forever.warcraftlogs.com') {
     const allowedV2Path = targetUrl.pathname === '/api/v2/client';
     const allowedTokenPath = targetUrl.pathname === '/oauth/token';
     if (!allowedV2Path && !allowedTokenPath) {
